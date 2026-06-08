@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>สรุปสถานะบัญชี &amp; ภาษี — บริษัท อัลทิเมท แพชเชิน จำกัด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0B1F3A; --navy2:#13294B; --navy3:#1C3A66;
+    --gold:#C9A227; --gold-l:#E6C557; --gold-soft:#F3E7C0;
+    --green:#1E8E5A; --green-l:#E4F4EC;
+    --amber:#D98A00; --amber-l:#FCEFD6;
+    --red:#C0392B; --red-l:#FBE9E7;
+    --bg:#EEF1F6; --card:#FFFFFF; --line:#E2E7EF;
+    --ink:#16202E; --ink2:#4A5567; --ink3:#8893A4;
+    --shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* HEADER */
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.22),transparent 70%)}
+  .hd{padding:38px 0 30px;position:relative;z-index:1}
+  .crest{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.3px;color:var(--gold-l)}
+  .crest b{color:#fff;font-weight:600}
+  h1{font-size:30px;font-weight:700;margin:16px 0 6px;letter-spacing:-.3px}
+  .sub{color:#AEBDD6;font-size:15px;font-weight:300}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13.5px;color:#C7D3E6}
+  .meta-row span b{color:#fff;font-weight:600}
+  .as-of{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold-l)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,142,90,.25)}
+
+  /* NAV TABS */
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;background:none;border:none;color:#9FB0CC;font-family:inherit;font-size:14.5px;font-weight:500;padding:15px 16px;cursor:pointer;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap}
+  .tab:hover{color:#fff}
+  .tab.active{color:var(--gold-l);border-color:var(--gold)}
+
+  main{padding:30px 0 60px}
+  .panel{display:none;animation:fade .35s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .section-title{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:600;margin:6px 0 16px;display:flex;align-items:center;gap:10px}
+  .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* HERO BANNER */
+  .verdict{background:linear-gradient(135deg,#103C2A,#1E8E5A);color:#fff;border-radius:var(--radius);padding:26px 26px;display:flex;gap:20px;align-items:center;box-shadow:var(--shadow);margin-bottom:22px}
+  .verdict .ico{font-size:40px;line-height:1}
+  .verdict h2{font-size:21px;font-weight:700;margin-bottom:4px}
+  .verdict p{font-size:14.5px;color:#D9F2E4;font-weight:300}
+
+  /* KPI GRID */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+  .kpi.ok::before{background:var(--green)}.kpi.warn::before{background:var(--amber)}.kpi.bad::before{background:var(--red)}
+  .kpi .lbl{font-size:12.5px;color:var(--ink3);font-weight:500;margin-bottom:8px}
+  .kpi .val{font-size:24px;font-weight:700;letter-spacing:-.5px}
+  .kpi .val small{font-size:13px;font-weight:500;color:var(--ink2)}
+  .kpi.ok .val{color:var(--green)}.kpi.warn .val{color:var(--amber)}.kpi.bad .val{color:var(--red)}
+  .kpi .note{font-size:12px;color:var(--ink3);margin-top:5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+  .card h3{font-size:17px;font-weight:600;margin-bottom:4px}
+  .card .desc{font-size:13.5px;color:var(--ink2);margin-bottom:16px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);font-weight:600;background:#F8FAFC}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .pill.ok{background:var(--green-l);color:var(--green)}
+  .pill.warn{background:var(--amber-l);color:var(--amber)}
+  .pill.bad{background:var(--red-l);color:var(--red)}
+
+  /* CHART */
+  .chart{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.chart{grid-template-columns:1fr}}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:200px;padding:14px 4px 0;border-bottom:2px solid var(--line);position:relative}
+  .bargrp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+  .bar{width:60%;max-width:64px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,var(--navy3),var(--navy));position:relative;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+  .bar.gold{background:linear-gradient(180deg,var(--gold-l),var(--gold))}
+  .bar .v{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink)}
+  .bxlab{font-size:13px;font-weight:600;color:var(--ink2)}
+  .zero-row{display:flex;align-items:center;gap:18px;height:200px;padding:0 4px;position:relative}
+  .nicol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative}
+  .niline{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+  .nibar{width:54%;max-width:60px;border-radius:7px;position:relative;z-index:1}
+  .nibar.pos{background:linear-gradient(180deg,var(--green),#14633f);align-self:flex-end;margin-bottom:50%}
+  .nibar.neg{background:linear-gradient(180deg,#e26d5c,var(--red));align-self:flex-start;margin-top:50%}
+  .nibar .v{position:absolute;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap}
+  .nibar.pos .v{top:-20px;color:var(--green)}
+  .nibar.neg .v{bottom:-20px;color:var(--red)}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin-top:14px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:26px;margin-top:6px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tlitem{position:relative;padding:0 0 18px 0}
+  .tlitem::before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--green)}
+  .tlitem.future::before{background:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+  .tlitem .d{font-size:12.5px;color:var(--ink3);font-weight:600}
+  .tlitem .t{font-size:14.5px;font-weight:500}
+
+  /* ACTION / RISK CARDS */
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .item{border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:15px 16px;background:var(--card);transition:.2s}
+  .item:hover{box-shadow:var(--shadow);transform:translateX(2px)}
+  .item.r-high{border-left-color:var(--red)}.item.r-mid{border-left-color:var(--amber)}.item.r-low{border-left-color:var(--green)}
+  .item .ttl{font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .item .bd{font-size:13.5px;color:var(--ink2);margin-top:6px}
+  .item .law{font-size:12px;color:var(--ink3);margin-top:7px;font-style:italic}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.3px}
+  .tag.high{background:var(--red-l);color:var(--red)}.tag.mid{background:var(--amber-l);color:var(--amber)}.tag.low{background:var(--green-l);color:var(--green)}
+  .tag.who{background:#EAF0FA;color:var(--navy3)}
+
+  .check{display:flex;gap:11px;align-items:flex-start;padding:11px 4px;border-bottom:1px dashed var(--line)}
+  .check:last-child{border:none}
+  .check .bx{flex:0 0 20px;height:20px;border:2px solid var(--ink3);border-radius:6px;margin-top:1px}
+  .check.done .bx{background:var(--green);border-color:var(--green);position:relative}
+  .check.done .bx::after{content:"✓";color:#fff;font-size:13px;font-weight:700;position:absolute;left:3px;top:-2px}
+  .check .ct{font-size:14px}
+  .check .ct b{font-weight:600}
+  .who-pill{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:#EAF0FA;color:var(--navy3);margin-left:6px}
+
+  /* QUESTION callout */
+  .q{background:linear-gradient(135deg,#3A2C05,#6B5310);border:1px solid var(--gold);border-radius:var(--radius);padding:20px 22px;color:#fff;margin-bottom:18px}
+  .q .qh{font-size:13px;font-weight:700;color:var(--gold-l);letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px}
+  .q .qt{font-size:16px;font-weight:600}
+  .q .qb{font-size:13.5px;color:#E9DDB8;margin-top:7px}
+
+  .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .fol{background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:13px 14px;font-size:13px}
+  .fol .fn{font-weight:600;color:var(--navy3);font-size:13.5px;margin-bottom:3px}
+  .fol .fd{color:var(--ink3);font-size:12px}
+
+  .note-box{background:var(--amber-l);border:1px solid #F0D7A0;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7a5200;margin-top:14px;display:flex;gap:10px}
+  .note-box b{color:#5e3f00}
+
+  footer{background:var(--navy);color:#9FB0CC;font-size:12.5px;padding:26px 0;line-height:1.7}
+  footer .wrap{display:flex;flex-direction:column;gap:6px}
+  footer b{color:#C7D3E6}
+  .disc{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:12px;color:#7E8DA8;font-size:11.5px}
+
+  @media(max-width:680px){
+    .kpis{grid-template-columns:1fr 1fr}
+    h1{font-size:24px}
+    .verdict{flex-direction:column;text-align:center;align-items:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <span class="crest">👑 AI นักบัญชีประจำบริษัท · <b>UP&nbsp;Tax</b></span>
+    <h1>สรุปสถานะบัญชี &amp; ภาษี</h1>
+    <div class="sub">บริษัท อัลทิเมท แพชเชิน จำกัด — รับช่วงงานบัญชีต่อหลังนักบัญชีเดิมเสียชีวิต</div>
+    <div class="meta-row">
+      <span>เลขผู้เสียภาษี <b>0105560134316</b></span>
+      <span>รอบบัญชี <b>ม.ค.–ธ.ค.</b></span>
+      <span>กรรมการ <b>น.ส.มุทิตา จิตเมธา</b></span>
+      <span>ผู้สอบบัญชี <b>ปวีณ์สุดา ริมสมุทรไชย (5434)</b></span>
+    </div>
+    <div class="as-of"><span class="dot"></span> ข้อมูลยืนยันจากระบบ e-Filing กรมสรรพากร · ณ 8 มิถุนายน 2569</div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-p="overview">ภาพรวม</button>
+      <button class="tab" data-p="filings">การยื่นภาษี</button>
+      <button class="tab" data-p="financials">งบการเงิน</button>
+      <button class="tab" data-p="risks">ความเสี่ยง</button>
+      <button class="tab" data-p="actions">สิ่งที่ต้องทำ</button>
+      <button class="tab" data-p="files">เอกสาร</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- OVERVIEW -->
+  <section class="panel active" id="overview">
+    <div class="verdict">
+      <div class="ico">✅</div>
+      <div>
+        <h2>ภาษีทุกตัวยื่นครบ และตรงเวลา</h2>
+        <p>นักบัญชีเดิมจัดการไว้เรียบร้อยก่อนจากไป — งบการเงินปี 2567 และ 2568 ปิดและตรวจสอบแล้ว · ภ.ง.ด.50 ปี 2568 ยื่นเมื่อ 4 มิ.ย. 2569 (ภาษี = 0 เพราะขาดทุน) · เหลือค้างจริงเพียง 3 เรื่องที่ยังจัดการได้ทัน</p>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi ok"><div class="lbl">ภ.ง.ด.50 ปี 2568</div><div class="val" data-count="0" data-suffix=" ฿">0</div><div class="note">ยื่นแล้ว · ภาษีต้องชำระ 0 บาท (ขาดทุน)</div></div>
+      <div class="kpi ok"><div class="lbl">แบบภาษีที่ยื่นครบ</div><div class="val" data-count="6">0</div><div class="note">ภ.ง.ด.50/51/1ก · ภ.พ.30 · ภ.ง.ด.3/53</div></div>
+      <div class="kpi warn"><div class="lbl">รายการค้างจริง</div><div class="val" data-count="3">0</div><div class="note">ภ.พ.30 พ.ค. · DBD · ผู้ทำบัญชี</div></div>
+      <div class="kpi bad"><div class="lbl">ส่วนของผู้ถือหุ้น 2568</div><div class="val">(240,938)<small> ฿</small></div><div class="note">ติดลบ → จับตา Going Concern</div></div>
+    </div>
+
+    <div class="card">
+      <h3>เรื่องราวใน 1 ย่อหน้า</h3>
+      <p class="desc" style="margin:0">บริษัททำธุรกิจค่าคอมมิชชั่น <b>แอมเวย์</b> เป็นหลัก และเริ่มมีรายได้สายใหม่ <b>อบรม/ที่ปรึกษา AI</b> ตั้งแต่ พ.ค. 2569 · ปี 2566 ขาดทุนหนักจากการตัดขายทรัพย์สิน ปี 2567 พลิกมามีกำไรเล็กน้อย ปี 2568 กลับมาขาดทุนเล็กน้อย (73,782 บาท) · บริษัทยังเดินได้เพราะกรรมการให้กู้ยืมหนุนสภาพคล่อง · <b>ด้านการยื่นภาษีทำครบถ้วนตรงเวลาทุกตัว</b> งานที่เหลือคือเดินบัญชีเดือนปัจจุบันต่อ และจัดเรื่องผู้ทำบัญชีตามกฎหมายให้เรียบร้อย</p>
+    </div>
+
+    <div class="q">
+      <div class="qh">⚠️ ต้องการคำยืนยันจากเจ้าของกิจการ</div>
+      <div class="qt">ในแบบ ภ.ง.ด.50 ระบุ ชื่อผู้ทำบัญชีคนเดิม — ท่านนี้คือนักบัญชีที่เสียชีวิตใช่หรือไม่?</div>
+      <div class="qb">ถ้าใช่ ต้องดำเนินการ 2 อย่างโดยเร็ว: (1) เข้าถึงอีเมลที่บริษัทใช้รับแจ้งจากสรรพากร และ (2) แต่งตั้งผู้ทำบัญชีคนใหม่ พร้อมแจ้งกรมพัฒนาธุรกิจการค้า (DBD) ตาม พ.ร.บ.การบัญชี พ.ศ.2543 มาตรา 19</div>
+    </div>
+  </section>
+
+  <!-- FILINGS -->
+  <section class="panel" id="filings">
+    <div class="section-title">สถานะการยื่นภาษี — ตรวจจาก e-Filing แล้ว</div>
+    <div class="card">
+      <h3>แบบภาษีที่ยื่นเรียบร้อย ✅</h3>
+      <p class="desc">ตรวจสอบในระบบ efiling.rd.go.th วันที่ 8 มิ.ย. 2569 — ทุกรายการสถานะ “ยื่นแบบสำเร็จ”</p>
+      <table>
+        <thead><tr><th>แบบ</th><th>รายละเอียด</th><th>งวด/วันที่ยื่น</th><th>สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td><b>ภ.ง.ด.50</b></td><td>ภาษีเงินได้นิติบุคคล ทั้งปี</td><td>ปี 2568 · ยื่น 4 มิ.ย. 69</td><td><span class="pill ok">✓ ภาษี 0</span></td></tr>
+          <tr><td><b>งบการเงิน</b></td><td>งบแนบ ภ.ง.ด.50 (ส่งสรรพากร)</td><td>ปี 2568</td><td><span class="pill ok">✓ สำเร็จ</span></td></tr>
+          <tr><td><b>ภ.ง.ด.51</b></td><td>ภาษีนิติบุคคล ครึ่งปี</td><td>ปี 2568 · ยื่น 12 ส.ค. 68</td><td><span class="pill ok">✓ สำเร็จ</span></td></tr>
+          <tr><td><b>ภ.พ.30</b></td><td>ภาษีมูลค่าเพิ่ม (VAT) รายเดือน</td><td>ครบถึง เม.ย. 69</td><td><span class="pill ok">✓ ต่อเนื่อง</span></td></tr>
+          <tr><td><b>ภ.ง.ด.1ก</b></td><td>สรุปหัก ณ ที่จ่าย เงินเดือน รายปี</td><td>ปี 2568 · ยื่น 28 ก.พ. 69</td><td><span class="pill ok">✓ สำเร็จ</span></td></tr>
+          <tr><td><b>ภ.ง.ด.3 / 53</b></td><td>หัก ณ ที่จ่าย บุคคล/นิติบุคคล</td><td>ตามเดือนที่มีรายการ</td><td><span class="pill ok">✓ สำเร็จ</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>ค้างจริง 3 เรื่อง</h3>
+      <p class="desc">เหลือเท่านี้จริง ๆ — และทั้งหมดยังจัดการได้ทัน</p>
+      <div class="stack">
+        <div class="item r-mid"><div class="ttl"><span class="tag mid">ด่วน</span> ภ.พ.30 เดือน พ.ค. 2569</div><div class="bd">ยังไม่ถึงกำหนด (ครบ ~23 มิ.ย. 69) · ต้องลงใบกำกับขาย INV81–84 + ภาษีซื้อเดือน พ.ค. แล้วยื่น</div></div>
+        <div class="item r-mid"><div class="ttl"><span class="tag mid">ตรวจสอบ</span> นำส่งงบ 2568 ต่อ DBD</div><div class="bd">เป็น<b>คนละระบบ</b>กับสรรพากร — ต้องเช็คแยกที่ efiling.dbd.go.th (สรรพากรยื่นแล้ว ≠ DBD ยื่นแล้ว)</div></div>
+        <div class="item r-low"><div class="ttl"><span class="tag low">ดำเนินการ</span> ยืนยัน/แต่งตั้งผู้ทำบัญชี</div><div class="bd">ถ้าผู้ทำบัญชีคนเดิม คือผู้ที่เสียชีวิต ต้องแต่งตั้งคนใหม่และแจ้ง DBD</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ไทม์ไลน์ปิดงบปี 2568</h3>
+      <div class="tl">
+        <div class="tlitem"><div class="d">21 เม.ย. 2569</div><div class="t">ผู้สอบบัญชีเซ็นรับรองงบการเงินปี 2568</div></div>
+        <div class="tlitem"><div class="d">28 เม.ย. 2569</div><div class="t">ประชุมสามัญผู้ถือหุ้น อนุมัติงบ (ครั้งที่ 1/2569)</div></div>
+        <div class="tlitem"><div class="d">4 มิ.ย. 2569</div><div class="t">ยื่น ภ.ง.ด.50 + งบการเงิน ต่อกรมสรรพากร (ภาษี 0)</div></div>
+        <div class="tlitem future"><div class="d">~23 มิ.ย. 2569</div><div class="t">กำหนดยื่น ภ.พ.30 เดือน พ.ค. 2569</div></div>
+        <div class="tlitem future"><div class="d">ภายใน 31 ส.ค. 2569</div><div class="t">กำหนดยื่น ภ.ง.ด.51 ครึ่งปี FY2569</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCIALS -->
+  <section class="panel" id="financials">
+    <div class="section-title">งบการเงิน — เปรียบเทียบ 3 ปี (หน่วย: บาท)</div>
+    <div class="card">
+      <h3>รายได้ &amp; กำไร (ขาดทุน) สุทธิ</h3>
+      <p class="desc">เรื่องเล่าผ่านตัวเลข: ขาดทุนหนักปี 66 → พลิกกำไรปี 67 → ขาดทุนเล็กน้อยปี 68</p>
+      <div class="chart">
+        <div>
+          <div class="bars" id="revBars">
+            <div class="bargrp"><div class="bar" style="height:0" data-h="62"><span class="v">753K</span></div><div class="bxlab">2566</div></div>
+            <div class="bargrp"><div class="bar gold" style="height:0" data-h="88"><span class="v">1.07M</span></div><div class="bxlab">2567</div></div>
+            <div class="bargrp"><div class="bar" style="height:0" data-h="66"><span class="v">797K</span></div><div class="bxlab">2568</div></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--navy)"></i>รายได้รวม</span><span><i style="background:var(--gold)"></i>ปีที่รายได้สูงสุด</span></div>
+        </div>
+        <div>
+          <div class="zero-row">
+            <div class="niline"></div>
+            <div class="nicol"><div class="nibar neg" style="height:0" data-h="92"><span class="v">(2.27M)</span></div></div>
+            <div class="nicol"><div class="nibar pos" style="height:0" data-h="4"><span class="v">+4.3K</span></div></div>
+            <div class="nicol"><div class="nibar neg" style="height:0" data-h="14"><span class="v">(73.8K)</span></div></div>
+          </div>
+          <div class="legend"><span style="margin-left:auto;margin-right:auto">กำไร(ขาดทุน)สุทธิ · 2566 · 2567 · 2568</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ตัวเลขหลัก</h3>
+      <table>
+        <thead><tr><th>รายการ</th><th class="num">2566</th><th class="num">2567</th><th class="num">2568</th></tr></thead>
+        <tbody>
+          <tr><td>รายได้รวม</td><td class="num">753,297</td><td class="num">1,070,617</td><td class="num">797,388</td></tr>
+          <tr><td>กำไร (ขาดทุน) สุทธิ</td><td class="num" style="color:var(--red)">(2,267,599)</td><td class="num" style="color:var(--green)">+4,301</td><td class="num" style="color:var(--red)">(73,782)</td></tr>
+          <tr><td>รวมสินทรัพย์</td><td class="num">2,077,220</td><td class="num">1,856,494</td><td class="num">1,773,631</td></tr>
+          <tr><td>รวมหนี้สิน</td><td class="num">2,248,676</td><td class="num">2,023,649</td><td class="num">2,014,569</td></tr>
+          <tr><td>เงินกู้ยืมจากกรรมการ</td><td class="num">1,100,000</td><td class="num">1,081,500</td><td class="num">1,289,650</td></tr>
+          <tr><td>ขาดทุนสะสม</td><td class="num">(421,456)</td><td class="num">(417,155)</td><td class="num">(490,938)</td></tr>
+          <tr><td><b>ส่วนของผู้ถือหุ้น</b></td><td class="num" style="color:var(--red)">(171,456)</td><td class="num" style="color:var(--red)">(167,155)</td><td class="num" style="color:var(--red);font-weight:700">(240,938)</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box">⚠️ <span><b>ส่วนของผู้ถือหุ้นติดลบ</b> และขาดทุนสะสม (490,938) เกินทุนที่ชำระแล้ว (250,000) — ดูรายละเอียดความเสี่ยงในแท็บถัดไป</span></div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section class="panel" id="risks">
+    <div class="section-title">ความเสี่ยงที่ต้องจับตา</div>
+    <div class="stack">
+      <div class="item r-high">
+        <div class="ttl"><span class="tag high">สูง</span> ส่วนของผู้ถือหุ้นติดลบ / Going Concern</div>
+        <div class="bd">ขาดทุนสะสม 490,938 บาท เกินทุนชำระแล้ว 250,000 บาท · บริษัทอยู่ได้เพราะกรรมการให้กู้ยืมหนุน หากกระแสเงินสดสะดุดจะกระทบความสามารถดำเนินงานต่อเนื่อง</div>
+        <div class="law">ป.พ.พ. มาตรา 1172 — เมื่อขาดทุนถึงกึ่งหนึ่งของทุน กรรมการต้องเรียกประชุมผู้ถือหุ้นแจ้งให้ทราบ</div>
+      </div>
+      <div class="item r-mid">
+        <div class="ttl"><span class="tag mid">กลาง</span> พึ่งพาเงินกู้กรรมการ 1.29 ล้านบาท (ไม่มีดอกเบี้ย)</div>
+        <div class="bd">ควรมีสัญญากู้ยืมเป็นลายลักษณ์อักษร เพื่อรองรับการตรวจสอบของสรรพากร</div>
+        <div class="law">ประมวลรัษฎากร มาตรา 65 ทวิ (4) — กรณีให้กู้โดยไม่มีดอกเบี้ยโดยไม่มีเหตุอันสมควร เจ้าพนักงานอาจประเมินดอกเบี้ยได้</div>
+      </div>
+      <div class="item r-mid">
+        <div class="ttl"><span class="tag mid">กลาง</span> เอกสาร INV80 หายไป (เลขกระโดด)</div>
+        <div class="bd">ใบกำกับภาษีขายข้ามจาก INV79 ไป INV81 — ต้องหาเอกสาร INV80 หรือยืนยันว่ายกเลิก พร้อมเก็บต้นฉบับไว้</div>
+        <div class="law">ประกาศอธิบดีกรมสรรพากร เกี่ยวกับ VAT (ฉบับที่ 39) — ใบกำกับภาษีต้องมีเลขเรียงตามลำดับ</div>
+      </div>
+      <div class="item r-low">
+        <div class="ttl"><span class="tag low">โอกาส</span> รายได้แอมเวย์ลดลง แต่มีสายใหม่ “อบรม AI”</div>
+        <div class="bd">รายได้แอมเวย์ลดลง ~25% แต่เริ่มมีรายได้อบรม/ที่ปรึกษา AI เข้ามาตั้งแต่ พ.ค. 69 — หากเติบโต FY2569 มีโอกาสกลับมามีกำไร ควรวางระบบบันทึกบัญชีรองรับ</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>บทบาทที่ AI ทำแทนไม่ได้ (กฎหมายบังคับ)</h3>
+      <p class="desc" style="margin:0">AI ช่วยลงบัญชี คำนวณ เตรียมแบบ และวิเคราะห์ได้เต็มที่ — แต่ <b>ลงนามรับรองตามกฎหมายแทนไม่ได้</b> · ผู้ทำบัญชี (พ.ร.บ.การบัญชี ม.19) และผู้สอบบัญชี/CPA (ม.69) ต้องเป็นบุคคลที่มีใบอนุญาต — ผู้สอบบัญชี (คุณปวีณ์สุดา) ยังอยู่ครบ แต่ที่นั่ง “ผู้ทำบัญชี” ต้องยืนยัน/แต่งตั้งให้เรียบร้อย</p>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="panel" id="actions">
+    <div class="section-title">สิ่งที่ต้องทำต่อ</div>
+    <div class="card">
+      <h3>ด่วนสุด — ยืนยันข้อมูล</h3>
+      <div class="check"><div class="bx"></div><div class="ct">ยืนยันว่า <b>ผู้ทำบัญชีคนเดิม</b> คือนักบัญชีที่เสียชีวิตหรือไม่ <span class="who-pill">ต้น</span></div></div>
+      <div class="check"><div class="ct" style="padding-left:31px">หา login + ไฟล์งานของนักบัญชีเดิม และเข้าถึงอีเมลที่บริษัทใช้รับแจ้งจากสรรพากร <span class="who-pill">ต้น</span></div></div>
+      <div class="check"><div class="bx"></div><div class="ct">เช็ค <b>efiling.dbd.go.th</b> ว่างบ 2568 นำส่ง DBD แล้วหรือยัง <span class="who-pill">ต้น</span></div></div>
+    </div>
+    <div class="card">
+      <h3>ภายใน 23 มิ.ย. 2569</h3>
+      <div class="check"><div class="bx"></div><div class="ct">ลงใบกำกับขาย INV81–84 + รวมภาษีซื้อ พ.ค. → ทำ <b>ภ.พ.30 เดือน พ.ค. 69</b> ยื่นให้ทัน <span class="who-pill">AI + ต้น</span></div></div>
+      <div class="check"><div class="bx"></div><div class="ct">หาเอกสาร <b>INV80</b> ที่หายไป <span class="who-pill">ต้น</span></div></div>
+    </div>
+    <div class="card">
+      <h3>ภายในเดือน มิ.ย. — วางระบบรับช่วง</h3>
+      <div class="check"><div class="bx"></div><div class="ct">ตัดสินใจ: จ้างสำนักงานบัญชีใหม่ หรือ ทำในบ้าน + จ้างผู้ทำบัญชีอิสระเซ็น <span class="who-pill">ต้น</span></div></div>
+      <div class="check"><div class="bx"></div><div class="ct">แต่งตั้งผู้ทำบัญชีใหม่ + แก้ไขข้อมูลใน DBD (ถ้าจำเป็น) <span class="who-pill">ต้น + AI</span></div></div>
+    </div>
+    <div class="card">
+      <h3>ก่อน 31 ส.ค. 2569</h3>
+      <div class="check"><div class="bx"></div><div class="ct">เตรียม <b>ภ.ง.ด.51</b> ประมาณการกำไรครึ่งปีแรก FY2569 <span class="who-pill">AI</span></div></div>
+    </div>
+  </section>
+
+  <!-- FILES -->
+  <section class="panel" id="files">
+    <div class="section-title">การจัดเก็บเอกสาร (จัดระเบียบใหม่ 8 มิ.ย. 69)</div>
+    <div class="card">
+      <h3>โครงสร้างโฟลเดอร์ 7 หมวด</h3>
+      <p class="desc">เอกสารทั้งหมด 651 ไฟล์ จัดเป็นหมวดตามลำดับการใช้งาน</p>
+      <div class="folders">
+        <div class="fol"><div class="fn">00 · ข้อมูลบริษัท</div><div class="fd">หนังสือรับรอง · สรุปบัญชี</div></div>
+        <div class="fol"><div class="fn">01 · งบการเงิน</div><div class="fd">งบ 2567, 2568</div></div>
+        <div class="fol"><div class="fn">02 · ภาษีที่ยื่นแล้ว</div><div class="fd">ภงด.50 · ภพ.30 · WHT</div></div>
+        <div class="fol"><div class="fn">03 · รายได้-ใบกำกับขาย</div><div class="fd">ใบรายได้ · INV · งานค้าง</div></div>
+        <div class="fol"><div class="fn">04 · ภาษีซื้อ-รายจ่าย</div><div class="fd">ใบกำกับซื้อรายเดือน</div></div>
+        <div class="fol"><div class="fn">05 · ทรัพย์สิน-ค่าเสื่อม</div><div class="fd">ค่าเสื่อม · รูปทรัพย์สิน</div></div>
+        <div class="fol"><div class="fn">06 · ระบบบัญชี</div><div class="fd">ผัง+สมุดรายวัน xlsx</div></div>
+        <div class="fol" style="background:var(--gold-soft);border-color:var(--gold)"><div class="fn">+ หลักฐานยื่นภาษี</div><div class="fd">โหลดจาก e-Filing มาเก็บใหม่</div></div>
+      </div>
+      <div class="note-box">📌 <span>โหลดหลักฐานการยื่นตัวจริง (ภ.ง.ด.50 ปี 68 + ภ.พ.30 มี.ค./เม.ย. 69 พร้อมใบเสร็จ) จาก e-Filing มาเก็บไว้ในหมวด 02 เรียบร้อยแล้ว</span></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>UP Tax — AI นักบัญชีประจำ บริษัท อัลทิเมท แพชเชิน จำกัด</b></div>
+    <div>อ้างอิงกฎหมาย: ประมวลรัษฎากร ม.27, 35, 67ทวิ, 68, 69, 83 · พ.ร.บ.การบัญชี พ.ศ.2543 ม.11, 19 · ป.พ.พ. ม.1139, 1171, 1172 · TFRS for NPAEs</div>
+    <div class="disc">เอกสารสรุปเพื่อการบริหารภายใน · ข้อมูลการยื่นภาษียืนยันจาก efiling.rd.go.th ณ 8 มิ.ย. 2569 — สถานะนำส่งงบต่อ DBD ต้องตรวจแยกที่ efiling.dbd.go.th · ข้อมูลอ่อนไหว (เลขบัญชีธนาคาร/อีเมลส่วนตัว) ถูกตัดออกจากหน้าสรุปนี้ · ประเด็นที่ต้องตีความทางกฎหมายควรปรึกษาผู้สอบบัญชีรับอนุญาต (CPA)</div>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  const tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));panels.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');document.getElementById(t.dataset.p).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(t.dataset.p==='financials')setTimeout(growBars,80);
+  }));
+  // Animated counters
+  function animate(el){
+    const target=+el.dataset.count, suf=el.dataset.suffix||'';let cur=0;const step=Math.max(1,target/30);
+    const id=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(id)}el.textContent=Math.round(cur).toLocaleString('en-US')+suf;},28);
+  }
+  document.querySelectorAll('.kpi .val[data-count]').forEach(animate);
+  // Bars grow
+  function growBars(){document.querySelectorAll('[data-h]').forEach(b=>{b.style.height=b.dataset.h+'%';});}
+  setTimeout(growBars,250);
+</script>
+</body>
+</html>
