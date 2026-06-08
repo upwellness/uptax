@@ -154,6 +154,38 @@
   footer b{color:#C7D3E6}
   .disc{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:12px;color:#7E8DA8;font-size:11.5px}
 
+  /* WORKFLOW / CALENDAR */
+  .flowwrap{overflow-x:auto;padding-bottom:8px}
+  .flow{display:flex;align-items:stretch;min-width:max-content}
+  .fstep{flex:0 0 auto;width:155px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;box-shadow:var(--shadow)}
+  .fstep .n{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .fstep .ft{font-size:13.5px;font-weight:600;margin-bottom:3px}
+  .fstep .fd{font-size:11.5px;color:var(--ink3);line-height:1.4}
+  .fstep .fwhen{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:#8a6d12;background:var(--gold-soft);padding:2px 8px;border-radius:6px}
+  .farrow{flex:0 0 auto;align-self:center;color:var(--gold);font-size:20px;padding:0 7px;font-weight:700}
+  .ytl{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:6px}
+  @media(max-width:760px){.ytl{grid-template-columns:repeat(6,1fr)}}
+  .ym{text-align:center;font-size:12px;border-radius:9px;padding:9px 3px;background:#F4F6FA;border:1px solid var(--line);min-height:42px}
+  .ym.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .ym .mn{font-weight:700}
+  .ym .mm{font-size:9.5px;margin-top:4px;line-height:1.3;color:var(--gold-l)}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.gloss{grid-template-columns:1fr}}
+  .gcard{border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:14px 15px;background:var(--card)}
+  .gcard.m{border-left-color:var(--green)}
+  .gcard.y{border-left-color:var(--gold)}
+  .gcard .gh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gcard .code{font-size:15px;font-weight:700;color:var(--navy)}
+  .gcard .freq{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:5px}
+  .gcard.m .freq{background:var(--green-l);color:var(--green)}
+  .gcard.y .freq{background:var(--gold-soft);color:#8a6d12}
+  .gcard .gp{font-size:13px;color:var(--ink2);margin-top:7px;line-height:1.5}
+  .gcard .gana{font-size:12px;color:var(--ink3);font-style:italic;margin-top:5px}
+  .gcard .gdue{font-size:11.5px;font-weight:700;color:var(--amber);margin-top:7px}
+  .dec{display:flex;flex-direction:column;gap:9px}
+  .drow{display:flex;align-items:center;gap:12px;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+  .drow .dq{flex:1;font-size:13.5px}
+  .drow .da{font-size:13px;font-weight:700;color:#fff;background:var(--navy3);padding:5px 13px;border-radius:8px;white-space:nowrap}
   @media(max-width:680px){
     .kpis{grid-template-columns:1fr 1fr}
     h1{font-size:24px}
@@ -182,6 +214,7 @@
   <div class="wrap">
     <div class="tabs">
       <button class="tab active" data-p="overview">ภาพรวม</button>
+      <button class="tab" data-p="calendar">📅 ปฏิทินงานบัญชี</button>
       <button class="tab" data-p="filings">การยื่นภาษี</button>
       <button class="tab" data-p="financials">งบการเงิน</button>
       <button class="tab" data-p="risks">ความเสี่ยง</button>
@@ -220,6 +253,78 @@
       <div class="qh">⚠️ เรื่องเร่งด่วนที่ต้องดำเนินการ</div>
       <div class="qt">ผู้ทำบัญชีคนเดิม (ตามที่ระบุในแบบ ภ.ง.ด.50) ได้เสียชีวิตแล้ว — ต้องแต่งตั้งผู้ทำบัญชีคนใหม่</div>
       <div class="qb">ดำเนินการโดยเร็ว: (1) เข้าถึงอีเมลที่บริษัทใช้รับแจ้งจากกรมสรรพากร และ (2) แต่งตั้งผู้ทำบัญชีคนใหม่ พร้อมแจ้งเปลี่ยนแปลงในระบบ DBD (แท็บ “ประวัติการเปลี่ยนแปลงผู้ทำบัญชี”) ตาม พ.ร.บ.การบัญชี พ.ศ.2543 มาตรา 19</div>
+    </div>
+  </section>
+
+  <!-- CALENDAR / WORKFLOW -->
+  <section class="panel" id="calendar">
+    <div class="verdict" style="background:linear-gradient(135deg,#1C3A66,#0B1F3A)">
+      <div class="ico">📅</div>
+      <div>
+        <h2>งานบัญชีบริษัท ต้องทำอะไร เมื่อไหร่</h2>
+        <p>มี 2 จังหวะ: งาน <b>"ทุกเดือน"</b> (VAT + หัก ณ ที่จ่าย) และงาน <b>"ปีละครั้ง"</b> (ภาษีครึ่งปี/ทั้งปี + ปิดงบ) — อธิบายภาษาบ้านๆ ด้านล่าง ไม่ต้องจำศัพท์</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔁 ทุกเดือน ทำ 5 ขั้นนี้ (วนเหมือนกันทุกเดือน)</h3>
+      <p class="desc">เลื่อนดูซ้าย-ขวาได้</p>
+      <div class="flowwrap"><div class="flow">
+        <div class="fstep"><div class="n">1</div><div class="ft">เก็บเอกสาร</div><div class="fd">ใบกำกับภาษีซื้อ + ใบเสร็จค่าใช้จ่ายของเดือนนั้น</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="n">2</div><div class="ft">ออกบิลขาย</div><div class="fd">ใบกำกับภาษีขายให้ลูกค้า (ใน FlowAccount)</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="n">3</div><div class="ft">ยื่น VAT</div><div class="fd">ภ.พ.30 = ภาษีขาย − ภาษีซื้อ</div><div class="fwhen">ภายในวันที่ 23</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="n">4</div><div class="ft">ยื่นหัก ณ ที่จ่าย</div><div class="fd">ภ.ง.ด.1/3/53 (เฉพาะถ้ามีจ่ายที่ต้องหัก)</div><div class="fwhen">ภายในวันที่ 15</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="n">5</div><div class="ft">ลงบัญชี</div><div class="fd">บันทึกรายรับ-จ่ายในระบบ (ไฟล์ xlsx)</div></div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3>🗓️ ปีละครั้ง — ปฏิทินทั้งปี (ม.ค. → ธ.ค.)</h3>
+      <p class="desc">เดือนสีเข้ม = มีงานใหญ่ต้องยื่น (รอบบัญชีบริษัทเรา = ม.ค.–ธ.ค.)</p>
+      <div class="ytl">
+        <div class="ym"><div class="mn">ม.ค.</div></div>
+        <div class="ym hot"><div class="mn">ก.พ.</div><div class="mm">ภ.ง.ด.1ก<br>สรุปเงินเดือนปีก่อน</div></div>
+        <div class="ym"><div class="mn">มี.ค.</div></div>
+        <div class="ym hot"><div class="mn">เม.ย.</div><div class="mm">ปิดงบ+CPA เซ็น<br>ประชุมผู้ถือหุ้น</div></div>
+        <div class="ym hot"><div class="mn">พ.ค.</div><div class="mm">ภ.ง.ด.50+งบ<br>ส่ง DBD+บอจ.5</div></div>
+        <div class="ym"><div class="mn">มิ.ย.</div></div>
+        <div class="ym"><div class="mn">ก.ค.</div></div>
+        <div class="ym hot"><div class="mn">ส.ค.</div><div class="mm">ภ.ง.ด.51<br>ภาษีครึ่งปี</div></div>
+        <div class="ym"><div class="mn">ก.ย.</div></div>
+        <div class="ym"><div class="mn">ต.ค.</div></div>
+        <div class="ym"><div class="mn">พ.ย.</div></div>
+        <div class="ym"><div class="mn">ธ.ค.</div><div class="mm" style="color:var(--ink3)">สิ้นรอบบัญชี</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📖 แต่ละแบบคืออะไร — อธิบายภาษาบ้านๆ</h3>
+      <div class="gloss">
+        <div class="gcard m"><div class="gh"><span class="code">ภ.พ.30</span><span class="freq">ทุกเดือน</span></div><div class="gp">ภาษีมูลค่าเพิ่ม (VAT) — เก็บ 7% จากลูกค้า เอามาหักกับ 7% ที่เราจ่ายตอนซื้อของ แล้วส่งส่วนต่างให้รัฐ</div><div class="gana">เหมือน: รับเงินภาษีแทนรัฐ แล้วส่งคืน</div><div class="gdue">⏰ ยื่นออนไลน์ภายในวันที่ 23 ของเดือนถัดไป</div></div>
+        <div class="gcard m"><div class="gh"><span class="code">ภ.ง.ด.1</span><span class="freq">ทุกเดือน</span></div><div class="gp">ภาษีหัก ณ ที่จ่าย จาก "เงินเดือน" พนักงาน/กรรมการ (ของเราหัก = 0 เพราะเงินเดือนไม่ถึงเกณฑ์ แต่ยังต้องยื่นแบบเปล่า)</div><div class="gana">เหมือน: หักภาษีเงินเดือนล่วงหน้าส่งรัฐ</div><div class="gdue">⏰ ภายในวันที่ 15 ของเดือนถัดไป</div></div>
+        <div class="gcard m"><div class="gh"><span class="code">ภ.ง.ด.3</span><span class="freq">เมื่อมีจ่าย</span></div><div class="gp">หัก ณ ที่จ่าย ตอนบริษัทจ่ายเงินให้ "บุคคลธรรมดา" (ฟรีแลนซ์ ค่าจ้าง ค่าบริการ) — หักไว้ส่วนหนึ่ง (เช่น ~3%) ส่งรัฐ</div><div class="gana">เหมือน: จ่ายช่าง 100 หักไว้ 3 ส่งรัฐ ช่างได้ 97</div><div class="gdue">⏰ ภายในวันที่ 15 ของเดือนถัดไป</div></div>
+        <div class="gcard m"><div class="gh"><span class="code">ภ.ง.ด.53</span><span class="freq">เมื่อมีจ่าย</span></div><div class="gp">เหมือน ภ.ง.ด.3 แต่จ่ายให้ "บริษัท/นิติบุคคล" (ค่าบริการ ค่าเช่า ค่าโฆษณา) — หักไว้ (เช่น ~3-5%) ส่งรัฐ</div><div class="gana">เหมือน: จ่ายค่าเช่าบริษัท หักไว้ 5% ส่งรัฐ</div><div class="gdue">⏰ ภายในวันที่ 15 ของเดือนถัดไป</div></div>
+        <div class="gcard y"><div class="gh"><span class="code">ภ.ง.ด.51</span><span class="freq">กลางปี</span></div><div class="gp">ภาษีนิติบุคคล "ครึ่งปีแรก" — ประมาณการกำไรทั้งปี แล้วจ่ายภาษีครึ่งหนึ่ง<b>ล่วงหน้า</b></div><div class="gana">เหมือน: จ่ายภาษีล่วงหน้า = มัดจำ</div><div class="gdue">⏰ ภายใน 31 ส.ค.</div></div>
+        <div class="gcard y"><div class="gh"><span class="code">ภ.ง.ด.50</span><span class="freq">สิ้นปี</span></div><div class="gp">ภาษีนิติบุคคล "ตัวจริงทั้งปี" — คำนวณจากกำไรจริง เอาที่จ่ายล่วงหน้าตอนครึ่งปีมาหัก แล้วจ่ายส่วนที่เหลือ · ยื่นพร้อมงบการเงิน</div><div class="gana">เหมือน: เคลียร์บิลจริงตอนสิ้นปี</div><div class="gdue">⏰ ภายใน 150 วัน (~30 พ.ค.) · ของเรา = 0 เพราะขาดทุน</div></div>
+        <div class="gcard y"><div class="gh"><span class="code">ภ.ง.ด.1ก</span><span class="freq">ต้นปี</span></div><div class="gp">ใบสรุปเงินเดือน + ภาษีที่หักของพนักงาน "ทั้งปีที่แล้ว" ส่งให้สรรพากรทีเดียว</div><div class="gana">เหมือน: ใบสรุปเงินเดือนประจำปี</div><div class="gdue">⏰ ภายใน ก.พ.</div></div>
+        <div class="gcard y"><div class="gh"><span class="code">งบการเงิน + DBD</span><span class="freq">สิ้นปี</span></div><div class="gp">ปิดงบ → ผู้สอบบัญชี (CPA) เซ็น → ประชุมผู้ถือหุ้นอนุมัติ (ภายใน เม.ย.) → ส่งงบ + รายชื่อผู้ถือหุ้น (บอจ.5) ให้ DBD</div><div class="gana">⚠️ DBD คนละที่กับสรรพากร — ต้องส่ง 2 ที่</div><div class="gdue">⏰ ส่ง DBD ภายใน 1 เดือนหลังประชุม</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🤔 จ่ายเงินออกให้ใคร → ใช้แบบไหน</h3>
+      <p class="desc">ตัวช่วยจำเวลาบริษัทจ่ายเงินออก</p>
+      <div class="dec">
+        <div class="drow"><div class="dq">จ่าย <b>เงินเดือน</b> พนักงาน/กรรมการ</div><div class="da">ภ.ง.ด.1</div></div>
+        <div class="drow"><div class="dq">จ่าย <b>บุคคลธรรมดา</b> (ฟรีแลนซ์ · ค่าจ้าง · ค่าบริการ)</div><div class="da">ภ.ง.ด.3</div></div>
+        <div class="drow"><div class="dq">จ่าย <b>บริษัท/นิติบุคคล</b> (ค่าบริการ · ค่าเช่า · โฆษณา)</div><div class="da">ภ.ง.ด.53</div></div>
+        <div class="drow"><div class="dq"><b>ขายของ/บริการ</b> — เก็บ VAT 7% จากลูกค้า</div><div class="da">ภ.พ.30</div></div>
+      </div>
+      <div class="note-box" style="margin-top:14px">💡 <span><b>ของบริษัทเราตอนนี้:</b> ทุกเดือนยื่น <b>ภ.พ.30</b> แน่นอน · <b>ภ.ง.ด.1</b> ยื่น (หัก 0) · ภ.ง.ด.3/53 เฉพาะเดือนที่มีจ่ายเข้าเงื่อนไข · ปีนี้เพิ่ม: ขายรถ + รายได้อบรม AI</span></div>
     </div>
   </section>
 
